@@ -12,7 +12,7 @@
     "express",
     "sequelize"
   ],
-  "author": "Cecep Solihin Yusup",
+  "author": "Muhamad Marquee Elpratama",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -1,27 +1,15 @@
 const express = require('express')
-const app = express()
-const PORT = 3001
-const cors = require('cors')
+const app =express()
+const PORT = 3000
 const studentRoute = require('./routes/student.route')
-const authRoute = require('./routes/auth.route')
-const bookRoute = require('./routes/book.route')
 
 app.use(express.json())
+app.use('/service/student', studentRoute)
 
-const corsOption = {
-    origin: ["http://localhost:3000"]
-}
-
-require("dotenv").config();
-
-app.use('/service/book', cors(corsOption), bookRoute)
-app.use('/service/student', cors(corsOption), studentRoute)
-app.use('/service/auth', cors(corsOption), authRoute)
-
-app.get('/', (req, res) => {
-    res.send({
-        message: "server is running"
-    })
+app.get('/', (require, res) => {
+  res.send({
+    message: "server is running"
+  })
 })
 
 app.listen(PORT, () => console.log(`SERVER RUNNING ${PORT}`))

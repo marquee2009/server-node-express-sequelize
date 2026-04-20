@@ -1,70 +1,90 @@
-const { Student } = require('../models')
-
-const generate = async (req, res) => {
-    res.json({
-        message: "generate data success!",
-        data: []
-    })
-}
+const {Student} = require('../models')
 
 const index = async (req, res) => {
     const data = await Student.findAll()
-
-    if (data?.length > 0) {
+    if(data?.length > 0){
         return res.json({
-            message: "Students fetch success!",
+            message: 'Student fetch success!',
             data: data
         })
     }
-
     res.status(404).json({
-        'message': "data not found!",
-        "error": data
-    })
-}
-
-const detail = async (req, res) => {
-    const id = req?.params.id
-    const data = await Student.findByPk(id)
-
-    if (data) {
-        return res.json({
-            message: "Students fetch success!",
-            data: data
-        })
-    }
-
-    res.status(404).json({
-        'message': "data not found!",
-        "error": data
+        'message': 'Data not found!',
+        'error': data
     })
 }
 
 const store = async (req, res) => {
-    try {
-        const { name, class_room, major } = req?.body
+    try{
+        const {name, classroom, major} = req?.body
         const data = await Student.create({
             name: name,
-            class_room: class_room,
+            classroom: classroom,
             major: major
         })
-
         return res.json({
-            message: "Student store success!",
+            message: 'Student created successfully',
             data: data
         })
-
-    } catch (e) {
+    }catch(e){
         res.status(500).json({
-            'message': "DB ERROR",
-            "error": e
+            'message': 'DB ERROR',
+            'error': e
         })
     }
+}
+
+const detail = async (req, res) => {
+    const idParams = req?.params?.id
+    const data = await Student.findByPk(idParams)
+    if(!data){
+        return res.status(404).json({
+            message: 'Student not found',
+            data: data
+        })
+    }
+    res.status(200).json({
+        message: 'Student fetch success',
+        data: data
+    })
+}
+
+const update = async (req, res) => {
+    const idParams = req?.params?.id
+    const dataTable = {name, classroom, major} = req?.body
+    const data = await Student.update(dataTable, {where: {id: idParams}})
+    if(data === 0){
+        return res.status(404).json({
+            message: 'Student not found',
+            data: data
+        })
+    }
+    const dataUpdated = await Student.findByPk(idParams)
+    res.status(200).json({
+        message: 'Student updated successfully',
+        data: dataUpdated
+    })
+}
+
+const destroy = async (req, res) => {
+    const idParams = req?.params?.id
+    const data = await Student.destroy({where: {id: idParams}})
+    if(data === 0){
+        return res.status(404).json({
+            message: 'Student not found',
+            data: data
+        })
+    }
+    res.status(200).json({
+        message: 'Student deleted successfully',
+        data: data
+    })
 }
 
 module.exports = {
     index,
     store,
     detail,
-    generate
+    update,
+    destroy
 }
